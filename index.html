@@ -1,48 +1,105 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131c">
-  <title>PolyTrack Modded</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #10131c; color: #f4f6fb;
-      font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
-    header { padding: 24px clamp(18px, 5vw, 64px); border-bottom: 1px solid #303747; }
-    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
-    p { color: #b9c2d3; }
-    main { width: min(1200px, 94vw); margin: 28px auto; }
-    .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
-    a.button { display:inline-block; padding:10px 16px; border-radius:10px; color:#fff;
-      background:#536dfe; text-decoration:none; font-weight:650; }
-    .frame { overflow:hidden; border:1px solid #3a4355; border-radius:14px; background:#080a10; }
-    iframe { display:block; width:100%; height:min(72vh, 780px); min-height:480px; border:0; }
-    .note { font-size:.92rem; }
-    footer { width:min(1200px,94vw); margin:24px auto 40px; color:#929db1; font-size:.85rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<title>Poly Track Mod Loader</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#131925;--panel2:#192233;--line:#29364b;--muted:#93a3bb;--text:#f4f7fb;--blue:#6ea8ff;--green:#66d9a5;--red:#ff7d87}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#1c3152 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+aside{padding:28px 18px;border-right:1px solid var(--line);background:#0d121b}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 28px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#82b8ff,#4568db);display:grid;place-items:center;color:#07111f;font-weight:950;font-size:20px;box-shadow:0 8px 30px #416cbb55}
+.brand b{display:block;font-size:15px;letter-spacing:.02em}.brand small{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.navlabel{color:#71819b;font-size:10px;font-weight:800;letter-spacing:.16em;padding:16px 10px 8px}.nav{width:100%;border:0;background:transparent;color:#aab8cc;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;display:flex;gap:12px;align-items:center}.nav:hover,.nav.active{background:#1b2940;color:white}.nav.active{box-shadow:inset 3px 0 var(--blue)}.nav span:first-child{width:20px;text-align:center}
+.sidebottom{position:sticky;top:calc(100vh - 130px);margin-top:42px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#111a28}.sidebottom small{color:var(--muted)}
+main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:7px 0}h2{font-size:21px;margin:0 0 5px}h3{margin:0;font-size:16px}.sub{color:var(--muted);margin:0}.pill{font-size:11px;color:#b9c8dc;border:1px solid var(--line);border-radius:99px;padding:6px 10px}
+.hero{padding:30px;border:1px solid #30425d;border-radius:20px;background:linear-gradient(115deg,#1b2b43,#141d2b 60%,#17243a);display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:22px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #6ea8ff33;border-radius:50%;right:12%;top:-140px;box-shadow:0 0 0 28px #6ea8ff0a,0 0 0 58px #6ea8ff08}.hero p{max-width:550px;color:#b4c4d9;margin:9px 0 18px}.hero>*{position:relative;z-index:1}
+.btn{border:1px solid var(--line);background:#1b2637;color:var(--text);padding:10px 15px;border-radius:10px;font-weight:700}.btn:hover{filter:brightness(1.16)}.primary{background:var(--blue);color:#071321;border-color:var(--blue)}.quiet{background:transparent}.danger{color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.stat strong{font-size:28px;display:block}.stat span{color:var(--muted);font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:25px 0 14px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.modcard{background:linear-gradient(150deg,#172131,#111722);border:1px solid var(--line);border-radius:15px;padding:17px;min-height:190px;display:flex;flex-direction:column;gap:12px}.modtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.modicon{width:38px;height:38px;border-radius:11px;background:#263a58;display:grid;place-items:center;font-size:19px}.muted{color:var(--muted)}.tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:#afc2dd}.status{font-size:11px;color:var(--green)}.modfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.empty{border:1px dashed #3b4a60;border-radius:15px;padding:34px;text-align:center;color:var(--muted);grid-column:1/-1}.empty .big{font-size:32px;margin-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin:15px 0}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#b7c6da;font-weight:700}.field input,.field textarea{width:100%;background:#0d1420;color:white;border:1px solid #34445b;border-radius:9px;padding:10px 12px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--blue)}.field textarea{min-height:80px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.notice{border-left:3px solid #e8b45b;background:#332b1b;color:#f3d8a3;padding:12px 14px;border-radius:7px;font-size:13px;margin:15px 0}.hidden{display:none!important}.switch{accent-color:#70d5a6;width:18px;height:18px}
+footer{color:#72829a;font-size:12px;margin:36px 0 10px}
+@media(max-width:760px){.shell{display:block}aside{border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding:4px 6px 12px}.navwrap{display:flex;gap:5px;overflow:auto}.navlabel,.sidebottom{display:none}.nav{white-space:nowrap;width:auto;padding:9px 12px}.nav span:first-child{display:none}main{padding:24px 16px}.hero{display:block;padding:23px}.hero .actions{margin-top:16px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.formgrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>PolyTrack Modded</h1>
-    <p>A community launcher page for playing PolyTrack with the PolyModLoader.</p>
-  </header>
-  <main>
-    <div class="bar">
-      <div>
-        <strong>Game</strong>
-        <div class="note">If the game doesn't load below, open it in a new tab.</div>
-      </div>
-      <a class="button" href="https://web.polymodloader.com/" target="_blank" rel="noopener noreferrer">Open game in new tab ↗</a>
+<div class="shell">
+<aside>
+  <div class="brand"><div class="logo">PT</div><div><b>POLY TRACK</b><small>MOD LOADER</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <div class="navwrap">
+    <button class="nav active" data-page="home"><span>⌂</span>Dashboard</button>
+    <button class="nav" data-page="mods"><span>▦</span>My Mods</button>
+    <button class="nav" data-page="settings"><span>⚙</span>Settings</button>
+  </div>
+  <div class="sidebottom"><b>Personal library</b><br><small>Your catalog is saved in this browser. Export a backup in Settings.</small></div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">YOUR CUSTOM MOD HUB</div><h1 id="pageTitle">Dashboard</h1><p class="sub" id="pageSub">Your game. Your mods. Your setup.</p></div><span class="pill">PERSONAL BUILD · v0.1</span></div>
+
+  <section id="home">
+    <div class="hero"><div><div class="eyebrow">WELCOME TO YOUR GARAGE</div><h2>Build your own PolyTrack setup.</h2><p>Keep your mods organized in one place, manage your personal collection, and jump into the game when you're ready.</p><div class="actions"><a class="btn primary" href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener">Launch PolyTrack ↗</a><button class="btn" data-go="mods">Manage my mods</button></div></div><span class="pill">NO THIRD-PARTY MOD LIST</span></div>
+    <div class="stats"><div class="stat"><strong id="totalCount">0</strong><span>MODS IN YOUR LIBRARY</span></div><div class="stat"><strong id="enabledCount">0</strong><span>MARKED ENABLED</span></div><div class="stat"><strong id="versionText">0.1</strong><span>LOADER VERSION</span></div></div>
+    <div class="sectionhead"><div><h2>Recently added</h2><p class="sub">Your own collection, not a public mod feed.</p></div><button class="btn" data-go="mods">View library →</button></div>
+    <div class="cards" id="recentCards"></div>
+    <div class="notice">Important: this first version is a mod-library manager, not an in-game injector. The enabled switch records your preference in this browser; it does not yet load code into PolyTrack. A compatible game-side loader integration is a separate development step.</div>
+  </section>
+
+  <section id="mods" class="hidden">
+    <div class="sectionhead"><div><h2>My Mods</h2><p class="sub">Only the mods you add appear here.</p></div><button class="btn primary" id="showAdd">＋ Add a mod</button></div>
+    <div class="panel hidden" id="addPanel">
+      <h3>Add to your library</h3><p class="sub">Save details for a mod you created or have permission to use.</p>
+      <form id="modForm">
+        <div class="formgrid">
+          <div class="field"><label for="modName">Mod name *</label><input id="modName" required maxlength="60" placeholder="e.g. Custom Car Pack"></div>
+          <div class="field"><label for="modVersion">Version</label><input id="modVersion" maxlength="20" placeholder="1.0.0"></div>
+          <div class="field"><label for="modAuthor">Author</label><input id="modAuthor" maxlength="60" placeholder="Your name"></div>
+          <div class="field"><label for="modUrl">Project / download URL</label><input id="modUrl" type="url" placeholder="https://..."></div>
+        </div>
+        <div class="field"><label for="modDesc">Description</label><textarea id="modDesc" maxlength="300" placeholder="What does this mod change?"></textarea></div>
+        <div class="actions"><button class="btn primary" type="submit">Save mod</button><button class="btn quiet" type="button" id="cancelAdd">Cancel</button></div>
+      </form>
     </div>
-    <div class="frame">
-      <iframe src="https://web.polymodloader.com/" title="PolyTrack with PolyModLoader"
-        allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
-    </div>
-    <p class="note">Mods are managed through the mod loader's own interface. This page does not install, modify, or host game files.</p>
-  </main>
-  <footer>
-    Unofficial fan-made page. Not affiliated with PolyTrack, Kodub, or the PolyModLoader team.
-  </footer>
+    <div class="cards" id="modCards"></div>
+    <div class="notice">“Enabled” here is a library setting only. Actual installation and in-game activation will be added after we connect a compatible PolyTrack mod API.</div>
+  </section>
+
+  <section id="settings" class="hidden">
+    <div class="panel"><h2>Library backup</h2><p class="sub">Your mod list is stored locally in this browser, not uploaded to GitHub.</p><div class="actions" style="margin-top:16px"><button class="btn primary" id="exportBtn">Export library JSON</button><label class="btn" for="importFile">Import library JSON</label><input class="hidden" id="importFile" type="file" accept=".json,application/json"></div></div>
+    <div class="panel"><h2>About this loader</h2><p class="sub">Poly Track Mod Loader · Personal project · Version 0.1</p><p class="muted">This is an independent fan-made tool. PolyTrack is created by Kodub. This dashboard does not contain or redistribute the game itself.</p><a class="btn" href="https://www.kodub.com/apps/polytrack" target="_blank" rel="noopener">Open official game page ↗</a></div>
+    <div class="panel"><h2>Reset local library</h2><p class="sub">This clears the mods saved in this browser. Export a backup first if you want to keep them.</p><button class="btn danger" id="clearBtn">Clear my library</button></div>
+  </section>
+  <footer>Poly Track Mod Loader · An independent fan project. PolyTrack is created by Kodub.</footer>
+</main>
+</div>
+<script>
+const KEY="ptml_library_v1";
+let mods=[];
+try{mods=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(mods))mods=[];}catch{mods=[];}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(mods));render();}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function card(m){return `<article class="modcard"><div class="modtop"><div class="modicon">◇</div><span class="tag">v${esc(m.version||"1.0")}</span></div><div><h3>${esc(m.name)}</h3><p class="muted" style="font-size:13px;margin:5px 0">${esc(m.description||"No description yet.")}</p><small class="muted">${m.author?"By "+esc(m.author):"Personal mod"}</small></div><div class="modfoot"><label class="status"><input class="switch" type="checkbox" data-toggle="${esc(m.id)}" ${m.enabled?"checked":""}> ${m.enabled?"Enabled":"Disabled"}</label><div class="actions">${m.url?`<a class="btn" style="padding:6px 9px" href="${esc(m.url)}" target="_blank" rel="noopener">Open ↗</a>`:""}<button class="btn danger" style="padding:6px 9px" data-delete="${esc(m.id)}">Remove</button></div></div></article>`;}
+function render(){
+ $("totalCount").textContent=mods.length;$("enabledCount").textContent=mods.filter(m=>m.enabled).length;
+ const empty='<div class="empty"><div class="big">＋</div><b>No mods in your library yet</b><p>Add your first mod to start building your collection.</p></div>';
+ $("modCards").innerHTML=mods.length?mods.map(card).join(""):empty;
+ const recent=[...mods].reverse().slice(0,3);$("recentCards").innerHTML=recent.length?recent.map(card).join(""):empty;
+ document.querySelectorAll("[data-toggle]").forEach(el=>el.addEventListener("change",()=>{const m=mods.find(x=>x.id===el.dataset.toggle);if(m){m.enabled=el.checked;save();}}));
+ document.querySelectorAll("[data-delete]").forEach(el=>el.addEventListener("click",()=>{if(confirm("Remove this mod from your library?")){mods=mods.filter(m=>m.id!==el.dataset.delete);save();}}));
+}
+function page(name){["home","mods","settings"].forEach(p=>$(p).classList.toggle("hidden",p!==name));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));const labels={home:["Dashboard","Your game. Your mods. Your setup."],mods:["My Mods","Manage your personal mod collection."],settings:["Settings","Back up and manage your local library."]};$("pageTitle").textContent=labels[name][0];$("pageSub").textContent=labels[name][1];}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>page(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>page(b.dataset.go)));
+$("showAdd").onclick=()=>$("addPanel").classList.remove("hidden");$("cancelAdd").onclick=()=>$("addPanel").classList.add("hidden");
+$("modForm").addEventListener("submit",e=>{e.preventDefault();const name=$("modName").value.trim();if(!name)return;mods.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,version:$("modVersion").value.trim()||"1.0",author:$("modAuthor").value.trim(),url:$("modUrl").value.trim(),description:$("modDesc").value.trim(),enabled:false,created:Date.now()});save();e.target.reset();$("addPanel").classList.add("hidden");});
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({format:"ptml-library-v1",mods},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="poly-track-mod-library.json";a.click();URL.revokeObjectURL(a.href);};
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const incoming=Array.isArray(data)?data:data.mods;if(!Array.isArray(incoming))throw Error();mods=incoming.filter(m=>m&&typeof m.name==="string").map(m=>({...m,id:String(m.id||Date.now()+Math.random())}));save();alert("Library imported.");}catch{alert("That file doesn't look like a valid mod-library backup.");}e.target.value="";};
+$("clearBtn").onclick=()=>{if(confirm("Permanently clear this browser's mod library?")){mods=[];save();}};
+render();
+</script>
 </body>
 </html>

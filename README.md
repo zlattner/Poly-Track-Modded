@@ -1,17 +1,27 @@
-# PolyTrack Modded — GitHub Pages starter
+# Poly Track Mod Loader
 
-## Publish
-1. Extract this ZIP.
-2. Upload `index.html`, `.nojekyll`, and `README.md` to the root of your public GitHub repository.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/(root)`, then save.
-6. After GitHub Pages finishes deploying, your site should be available at:
-   `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`
+A custom GitHub Pages dashboard for your personal PolyTrack mod collection.
 
-## What this page does
-- Embeds the PolyModLoader web experience in an iframe.
-- Provides an “Open game in new tab” fallback if embedding is blocked.
-- Mods are managed in the mod loader itself.
+## Publish on GitHub Pages
 
-A static GitHub Pages site cannot directly inspect or change another website's storage or internal game code. This is an unofficial fan-made launcher page, not a copy of the PolyTrack game or an official project.
+1. Download and extract this project ZIP.
+2. Open your `Poly-Track-Modded` repository.
+3. Upload the **contents** of this folder to the repository root (not the enclosing folder).
+4. Replace the old `index.html` when GitHub asks.
+5. Commit the changes.
+6. Open **Settings → Pages** and make sure it deploys from `main` and `/(root)`.
+7. Visit `https://zlattner.github.io/Poly-Track-Modded/`.
+
+## What this version does
+
+- Custom Poly Track Mod Loader dashboard.
+- Personal mod library: add, remove, and mark entries enabled/disabled.
+- Local browser storage.
+- Export/import a JSON backup of your library.
+- Launches PolyTrack from Kodub's official game page.
+
+## Important limitation
+
+This is version 0.1 of the **library interface**, not yet an in-game mod injector. The enabled/disabled control records your preference in the browser; it does not inject code into PolyTrack. A compatible game-side mod API/loader integration must be implemented and tested before claiming that mods actually load in-game.
+
+The site does not bundle or redistribute PolyTrack game files. PolyTrack is created by Kodub. Follow the game's current terms and preserve required attribution and notices when creating or distributing mods.
